@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Drawing Canvas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="toolbar">
+            <div class="tool-group">
+                <!-- Drawing Tools -->
+                <button id="select" class="tool" title="Select"><i class="fas fa-mouse-pointer"></i></button>
+                <button id="brush" class="tool active" title="Brush"><i class="fas fa-paint-brush"></i></button>
+                <button id="eraser" class="tool" title="Eraser"><i class="fas fa-eraser"></i></button>
+                <div class="divider"></div>
+                
+                <!-- Shapes -->
+                <button id="line" class="tool" title="Line"><i class="fas fa-minus"></i></button>
+                <button id="rectangle" class="tool" title="Rectangle"><i class="far fa-square"></i></button>
+                <button id="circle" class="tool" title="Circle"><i class="far fa-circle"></i></button>
+                <button id="triangle" class="tool" title="Triangle"><i class="fas fa-play fa-rotate-270"></i></button>
+                <button id="text" class="tool" title="Add Text"><i class="fas fa-font"></i></button>
+                <div class="divider"></div>
+                
+                <!-- Color and Size -->
+                <input type="color" id="colorPicker" value="#000000" title="Color">
+                <input type="color" id="fillColorPicker" value="#ffffff" title="Fill Color">
+                <input type="range" id="brushSize" min="1" max="50" value="2" title="Brush Size">
+                <span id="brushSizeValue">2px</span>
+                <div class="divider"></div>
+                
+                <!-- Actions -->
+                <button id="clear" class="danger" title="Clear Canvas"><i class="fas fa-trash-alt"></i> Clear</button>
+                <button id="save" title="Save"><i class="fas fa-save"></i> Save</button>
+                <div class="divider"></div>
+                
+                <!-- History -->
+                <button id="undo" title="Undo"><i class="fas fa-undo"></i></button>
+                <button id="redo" title="Redo"><i class="fas fa-redo"></i></button>
+            <div class="user-count">
+                👥 <span id="userCount">1</span> online
+            </div>
+        </div>
+        <div class="canvas-container">
+            <h1 class="canvas-header">Collaborative Canvas</h1>
+            <div class="canvas-wrapper">
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+        </div>
+        <div class="users-panel" id="usersPanel">
+            <h3>Online Users</h3>
+            <ul id="usersList"></ul>
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="canvas.js"></script>
+</body>
+</html>
